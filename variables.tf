@@ -18,6 +18,7 @@ variable "labels" {
 variable "subnets" {
   description = "Список подсетей для создания"
   type = list(object({
+    name     = string
     zone        = string
     cidr        = string
     description = optional(string)

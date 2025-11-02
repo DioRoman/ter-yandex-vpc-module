@@ -15,8 +15,8 @@ resource "yandex_vpc_network" "network" {
 }
 
 resource "yandex_vpc_subnet" "subnets" {
-  for_each       = { for subnet in var.subnets : "${subnet.zone}_${subnet.cidr}" => subnet }
-  name           = "${var.env_name}-${each.value.zone}"
+  for_each       = { for idx, subnet in var.subnets : "${subnet.zone}-${idx + 1}" => subnet }
+  name           = "${each.value.name}-${each.key}"
   description    = lookup(each.value, "description", "Subnet in zone ${each.value.zone}")
   zone           = each.value.zone
   network_id     = yandex_vpc_network.network.id
