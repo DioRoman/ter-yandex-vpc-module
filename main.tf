@@ -22,6 +22,7 @@ resource "yandex_vpc_subnet" "subnets" {
   network_id     = yandex_vpc_network.network.id
   v4_cidr_blocks = [each.value.cidr]
   labels         = var.labels
+  route_table_id = lookup(each.value, "route_table_id", null)
 }
 
 resource "yandex_vpc_security_group" "sg" {

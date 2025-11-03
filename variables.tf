@@ -22,6 +22,7 @@ variable "subnets" {
     zone        = string
     cidr        = string
     description = optional(string)
+    route_table_id = optional(string)
   }))
   default = []
 }
